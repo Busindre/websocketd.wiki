@@ -73,21 +73,19 @@ Los parámetros utilizados fueron:
 
 Ahora tenemos generado el denominado "WebSocket end point", disponible desde la URL `ws://localhost:8080/`.
 
-## Probar con la consola de desarrollador
+## Probar con la consola de desarrollador.
 
-The `--devconsole` flag enables a console built into `websocketd` to manually interact with the WebSocket endpoints.
+La opción `--devconsole` habilita la consola de `websocketd` que permite interactuar manualmente con los WebSocket endpoints.
 
-Point your browser to `http://localhost:8080/`, and you'll see the console. Press the checkbox to connect.
+Visite la URL `http://localhost:8080/` para poder ver la terminal. Debe presionar el "checkbox" para conectar.
 
-Note you cannot use --devconsole and --staticdir at the same time. The dev console is meant to provide a temporary user interface until you've built your real one.
+Tenga en cuenta que no se puede utilizar --devconsole y --staticdir de manera simultanea. la consola de desarrollador está destinada a proporcionar una interfaz de usuario temporal hasta que haya construido la definitiva.
 
 [[console-count.png]]
 
-## Building a web-page that connects to the WebSocket
+## Crear una página que conecte con el servidor WebSocket.
 
-Finally, let's create a web-page that to test it.
-
-In JavaScript, you can connect to a WebSocket like this:
+Para probar el el endpoint se usará el siguiente código Javascript para conectar con websocketd.
 
 ```javascript
 var ws = new WebSocket('ws://localhost:8080/');
@@ -96,10 +94,10 @@ ws.onclose   = function() { ... do something on disconnect ... };
 ws.onmessage = function(event) { ... do something with event.data ... };
 ```
 
-Here is an example that ties it all together:
-*   Open a WebSocket connection
-*   Display the current count from the server
-*   Indicate connection status by changing the background color
+Aquí hay un ejemplo con todos los pasos anteriores juntos:
+* Abrir una conexión WebSocket.
+* Muestra el recuento actual desde el servidor.
+* Indica el estado de la conexión cambiando el color de fondo.
 
 __count.html__:
 
@@ -138,14 +136,14 @@ __count.html__:
 </html>
 ```
 
-Save this to the folder where have the count.sh script and where you will be running the websocketd command (which will also server up the static html file over http).
+Guarde esto en la carpeta donde tiene el script count.sh y donde se ejecutará el comando websocketd (que también servirá el archivo html estático.
 
-Open this page:
+Visite esta URL:
 
     http://localhost:8080/count.html
 
-It may not work if you open it directly from disk using a `file://` URL because of a null origin (WebSockets cross site security policy). (NOTE the URL in the image is wrong:)
+Es posible que no funcione si se abre directamente desde el disco utilizando una URL `file://` debido al origen nulo (política de seguridad de sitios cruzados de WebSockets). (La URL en la imagen es incorrecta :)
 
 [[example-count.png]]
 
-For an example showing two way communication using c++, take a look at: [[CPP Input Output Example]]
+Para un ejemplo mostrando dos vías de comunicación usando c++, eche un vistazo a: [[CPP Input Output Example]]
