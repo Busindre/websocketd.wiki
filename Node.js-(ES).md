@@ -1,4 +1,4 @@
-websocketd funciona con saltos de linea. La función `String.trim()` le ayudará a trabajar con ello pero no olvide indicar un salto de linea al final de los mensajes que sean enviados.
+websocketd funciona con saltos de linea. La función `String.trim()` le ayudará a trabajar con ello, pero no olvide indicar un salto de linea al final de los mensajes que se quieran enviar.
 
 * [process.stdin](http://nodejs.org/api/process.html#process_process_stdin)
 * [process.stdout](http://nodejs.org/api/process.html#process_process_stdout)
