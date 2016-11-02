@@ -31,7 +31,7 @@
 **Referencia**
 * [[Opciones de linea de comandos]]
 * [[Variables de entorno]]
-* [[FAQ]]
+* [[Preguntas frecuentes]]
 
 **Lenguajes**
 * [[Perl]]
