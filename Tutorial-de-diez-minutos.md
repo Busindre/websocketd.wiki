@@ -142,7 +142,7 @@ Visite esta URL:
 
     http://localhost:8080/count.html
 
-Es posible que no funcione si se abre directamente desde el disco utilizando una URL `file://` debido al origen nulo (política de seguridad de sitios cruzados de WebSockets). (La URL en la imagen es incorrecta :)
+Es posible que no funcione si se abre directamente desde el disco utilizando una URL `file://` debido a la política de seguridad de sitios cruzados de WebSockets. (La URL en la imagen es incorrecta).
 
 [[example-count.png]]
 
