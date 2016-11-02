@@ -8,14 +8,12 @@ La latencia debe ser absolutamente mínima, una vez que se establece la conexió
 
 ¿Cómo puedo enviar mensajes de varias líneas?
 -------------------------------------------
-Puede utilizar códigos de escape. Puesto que lo más probable es que envíe desde Javascript, puede envolver su salida con `JSON.stringify("first line\nsecond line")` or `escape("first line\nsecond line")`.  In your application code, you'll need to `JSON.parse(msg)` or `unescape(msg)` respectively upon receiving a message.
+Puede utilizar códigos de escape. Puesto que lo más probable es que envíe desde Javascript, puede envolver su salida con `JSON.stringify("first line\nsecond line")` o `escape("first line\nsecond line")`. En el código de la aplicación necesitará utilizar `JSON.parse(msg)` o `unescape(msg)` respectivamente al recibir un mensaje.
 
-How are my programs killed after a disconnect?
+¿Cómo son terminados los programas después de una desconexión?
 -------------------------------------------
-I've tried catching HUP, TERM and INT, and none of them seem to be sent to my program when I disconnect teh websocket. But I have to do some clean-up before exiting, so what can I do?
-- The answer was simpler than I thought: websocketd simply closes STDIN, so the while (<STDIN>) loop ends, and the program simply exits.
+websocketd simplemente cierra STDIN, por lo que al terminar el bucle el proceso termina.
 
-What happens when the browser has network issues, and a 'dirty' disconnect happens
+Qué sucede cuando hay una desconexión del cliente (desconexión "sucia").
 -------------------------------------------
-I connected to the websocket, and put my phone in airplane mode. The browser detects this immediately and shows an unclean disconnect, but my server program just lingers on. Implementing some last-time-I-received-data scheme would be trivial, but I am wondering if there's some inactivity timeout built-in?
-- and the instant I submitted this last paragraph, I actually did get a timeout. After 17 minutes.
+He conectado a una aplicación WebSocket y posteriormente puse mi teléfono en modo avión. El navegador detectó la falta de conectividad, pero el programa del servidor perduraba. En el momento de escribir este párrafo el timeout fue de 17 minutos.
