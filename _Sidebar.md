@@ -34,11 +34,11 @@
 * [[Preguntas frecuentes]]
 
 **Lenguajes**
-* [[Perl]]
-* [[Bash]]
-* [[Node.js]]
+* [[Perl (ES)]]
+* [[Bash (ES)]]
+* [[Node.js (ES)]]
 * [[CPP Ejemplo de I/O]]
-* [[Dart]]
+* [[Dart (ES)]]
 
 **Avanzado**
 * [[Trabajando en el código]]
