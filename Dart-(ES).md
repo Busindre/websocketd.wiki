@@ -1,4 +1,4 @@
-El websocketd funciona escribiendo a través stdin y leyendo desde stdout.
+El servidor websocketd funciona escribiendo a través stdin y leyendo desde stdout.
 
 Aquí hay un simple programa llamado `echo.dart` que lee líneas stdio y escribe una respuesta básica.
 
