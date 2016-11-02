@@ -176,7 +176,7 @@ Usar JQuery ocasiona que Firefox no pueda interpretar contestaciones onmessage d
 </html>
 ```
 
-## Arrancando websocketd.
+## Arrancando el servicio websocketd.
 Ejecutar `websocketd` a traves de la linea de comandos.
 
 ```bash
@@ -184,4 +184,4 @@ $ ./websocketd --port=8080 ./wsmanager.sh
 ```
 
 ## Probar.
-[Visit http://localhost:8080 in your browser](http://localhost:8080)
+Visitar la URL [http://localhost:8080](http://localhost:8080)
