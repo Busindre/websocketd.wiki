@@ -37,7 +37,7 @@ for COUNT in $(seq 1 10); do
 done
 ```
 
-> No te gusta la Bash? El directorio de [ejemplos](https://github.com/joewalnes/websocketd/tree/master/examples) contiene el mismo programa en [Python](https://raw.github.com/joewalnes/websocketd/master/examples/python/count.py), [Ruby](https://raw.github.com/joewalnes/websocketd/master/examples/ruby/count.rb), [Perl](https://raw.github.com/joewalnes/websocketd/master/examples/perl/count.pl) and [PHP](https://raw.github.com/joewalnes/websocketd/master/examples/php/count.php). Si usted utiliza Windows, también se puede utilizar [JScript](https://raw.github.com/joewalnes/websocketd/master/examples/windows-jscript/count.js) y
+> ¿No le gusta la Bash? El directorio de [ejemplos](https://github.com/joewalnes/websocketd/tree/master/examples) contiene el mismo programa en [Python](https://raw.github.com/joewalnes/websocketd/master/examples/python/count.py), [Ruby](https://raw.github.com/joewalnes/websocketd/master/examples/ruby/count.rb), [Perl](https://raw.github.com/joewalnes/websocketd/master/examples/perl/count.pl) and [PHP](https://raw.github.com/joewalnes/websocketd/master/examples/php/count.php). Si usted utiliza Windows, también se puede utilizar [JScript](https://raw.github.com/joewalnes/websocketd/master/examples/windows-jscript/count.js) y
 [VBScript](https://raw.github.com/joewalnes/websocketd/master/examples/windows-vbscript/count.vbs).
 
 Antes de integrar el script dentro del servidor WebSocket, pruebe el script desde la linea de comandos. Lo bonito de `websocketd` es que el script en el servidor funciona igual de bien que desde la linea de comandos sin necesidad de realizar ninguna adaptación.
