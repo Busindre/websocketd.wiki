@@ -3,7 +3,7 @@ Esta es una guía rápida para empezar con `websocketd`. Al final de ella usted 
 * Crear un script ("WebSocket endpoint") para el servidor que cuente hasta 10.
 * Crear una página web que muestre dicha cuenta.
 
-> Impaciente? lea el [tutorial en 10 minutos](Tutorial-en-10-minutos)!.
+> Impaciente? lea el [tutorial en 10 minutos](Tutorial-de-10-minutos)!.
 
 Este tutorial asume que usted está familiarizado de forma básica con HTML, JavaScript y el concepto de [WebSockets](http://www.html5rocks.com/en/tutorials/websockets/basics/).
 
