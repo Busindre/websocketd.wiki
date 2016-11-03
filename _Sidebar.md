@@ -21,6 +21,7 @@
 * [[Embedding in Go apps]]
 
 ***
+Spanish Websocket Wiki
 
 **Primeros pasos**
 * [[Descargar e instalar]]
