@@ -46,6 +46,6 @@ ws.onmessage = function(event) {
 
 ## Terminado.
 
-Muy bien, funciona?
+Muy bien, ¿funciona?
 
-Quieres aprender más? Lee entonces la documentación de [diez minutos](Tutorial en diez minutos).
+¿Quieres aprender más? Lee entonces la documentación de [diez minutos](Tutorial-de-diez-minutos).
