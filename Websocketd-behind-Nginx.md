@@ -147,7 +147,7 @@ server {
 }
 ```
 
-**Nginx Load-balancing methods**: [[http://nginx.org/en/docs/http/load_balancing.html#nginx_load_balancing_methods]]
+**Nginx Load-balancing methods**: [[http://nginx.org/en/docs/http/load_balancing.html]]
 * round-robin — requests to the application servers are distributed in a round-robin fashion.
 * least-connected — next request is assigned to the server with the least number of active connections.
 * ip-hash — a hash-function is used to determine what server should be selected for the next request (based on the client’s IP address).
