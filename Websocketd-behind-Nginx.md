@@ -1,6 +1,6 @@
-# How to run websocketd behind a Nginx: SSL offloading / Load balancing + fail over / Reverse proxy
+# How to run websocketd behind Nginx: SSL offloading / Load balancing + failover / Reverse proxy.
 
-Nginx allows use websocketsd to share the same port and host between different services or endpoints, failover, loadbalancing and SSL offloading. The Examples show basic Nginx configurations according to the different environments, logically they can be combined together to adapt the settings to your needs.
+Nginx allows use websocketsd to share the same port and host between different services or different "websocket endpoints", loadbalancing (failover) and SSL offloading. The examples show basic Nginx configurations according to the different environments, logically they can be combined together to adapt the settings to your needs.
 
 ## SSL offloading (`wss://` to `ws://`)
 
@@ -67,7 +67,7 @@ server {
 
 ## Load balancing (failover) + SSL offloading (`wss://` to `ws://`).
 
-Like the previous example but load balancing with 4 backend-nodes.
+Like the previous example but with load balancing (round-robin) with 4 backend-nodes.
 
 * domainssl.com (HTTPS webserver with wss links).
 * LB (backendlb) (HTTP Bakend with websocketd-endpoint): wsbakend.com, wsbakend2.com, wsbakend3.com, wsbakend4.com.
@@ -146,6 +146,13 @@ server {
 
 }
 ```
+
+**Nginx Load-balancing methods**: [[http://nginx.org/en/docs/http/load_balancing.html#nginx_load_balancing_methods]]
+* round-robin — requests to the application servers are distributed in a round-robin fashion.
+* least-connected — next request is assigned to the server with the least number of active connections.
+* ip-hash — a hash-function is used to determine what server should be selected for the next request (based on the client’s IP address).
+
+
 ***
 
 ## Sharing the same port with other services (Nginx + Websocketd).
