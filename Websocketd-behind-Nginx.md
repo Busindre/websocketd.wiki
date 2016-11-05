@@ -14,7 +14,7 @@ When NGINX is used as a proxy, it can offload the SSL decryption processing from
 var ws = new WebSocket('wss://domainssl.com:444/XX.sh');
 ```
 
-**websocket-endpoint in wsbackend.com**
+**Websocket-endpoint in wsbackend.com**
 ```
 websocketd --port=1080 XX.sh
 ```
@@ -78,12 +78,12 @@ Like the previous example but with load balancing (round-robin) with 4 backend-n
 var ws = new WebSocket('wss://domainssl.com:444/XX.sh');
 ```
 
-**websocket-endpoints commands in wsbackend.com, wsbackend2.com**
+**Websocket-endpoints commands in wsbackend.com, wsbackend2.com**
 ```
 websocketd --port=1080 XX.sh
 ```
 
-**websocket-endpoints commands in wsbackend3.com, wsbackend4.com.**
+**Websocket-endpoints commands in wsbackend3.com, wsbackend4.com.**
 ```
 websocketd --port=4445 XX.sh
 ```
@@ -155,13 +155,11 @@ server {
 
 ***
 
-## Sharing the same port with other services (Nginx + Websocketd).
-
-**HTML Page** (/usr/share/nginx/html/).
+## Sharing the same port with other services (Nginx + Websocketd HTTP / HTTPS).
 
 * domainssl.com (HTTPS webserver with wss links).
 * domainssl.com/socket1 (HTTP Backend with websocketd-endpoint in localhost with port 4445).
-* domainssl.com/socket2 (HTTP Backend with websocketd-endpoint in internet / LAN with port 3335).
+* domainssl.com/socket2 (HTTPS Backend with websocketd-endpoint in internet / LAN with port 3335).
 
 
 **WSS link in https://domainssl.com page**. (/usr/share/nginx/html/)
@@ -169,16 +167,15 @@ server {
 var ws = new WebSocket('wss://domainssl.com/backend.sh');
 ```
 
-**websocket-endpoints command in localhost.**
+**Websocket-endpoints command in localhost.**
 ```
 websocketd --port=4445 XX.sh
 ```
 
-**websocket-endpoints command in domain.com.**
+**Websocket-endpoints command in domain.com. (HTTPS)**
 ```
-websocketd --port=3335 XX.sh
+websocketd  --ssl --sslcert=FILE --sslkey=FILE --port=3335 XX.sh
 ```
-
 
 **Nginx Configuration in domainssl.com**.
 
@@ -212,10 +209,12 @@ server {
    }
 
    location /socket2 {
-      proxy_pass http://domain.com:3335;
+      proxy_pass https://domain.com:3335;
       proxy_http_version 1.1;
       proxy_set_header Upgrade $http_upgrade;
       proxy_set_header Connection "Upgrade";
+
+      # ssl_verify_client on;
 
       # Timeout configuration.
       # proxy_redirect off;
@@ -250,7 +249,7 @@ var ws = new WebSocket('wss://domainssl.com/socket2/backend.sh');
 var ws = new WebSocket('wss://domainssl.com/socket3/backend.sh');
 ```
 
-**websocket-endpoints commands in domainssl.com** 
+**Websocket-endpoints commands in domainssl.com** 
 ```
 websocketd --address=localhost --port 445 xx.sh
 websocketd --address=10.0.0.30 --port 445 xx.sh
