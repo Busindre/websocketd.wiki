@@ -6,20 +6,20 @@ Nginx permite usar websocketd como backend y proveerle de ciertas funcionalidade
 
 Cuando se usa Nginx como proxy reverso, este puede encargarse del cifrado SSL (HTTPS) y enviar al bakend las conexiones en claro, sin usar cifrado. De esta manera se eliminan sobrecargas a la hora de procesar un gran número de peticiones HTTPS.
 
-* domainssl.com (HTTPS webserver with "wss" links).
-* wsbakend.com (HTTP Bakend with the websocketd-endpoint).
+* domainssl.com (HTTPS webserver con enlaces "wss").
+* wsbackend.com (HTTP Backend con el websocketd-endpoint).
 
-**WSS link in https://domainssl.com page**.  (/usr/share/nginx/html/).
+**Enlace WSS en https://domainssl.com**. (/usr/share/nginx/html/).
 ```
 var ws = new WebSocket('wss://domainssl.com:444/XX.sh');
 ```
 
-**websocket-endpoint in wsbakend.com**
+**Websocket-endpoint en wsbackend.com**
 ```
 websocketd --port=1080 XX.sh
 ```
 
-**Nginx Configuration in domainssl.com**.
+**Nginx configuration en domainssl.com**.
 ```
 ### HTML Files
 
@@ -37,7 +37,7 @@ server {
    }
 }
 
-### WSS (front-end) to WS (bakend)
+### De WSS (front-end) a WS (backend).
 
 server {
 
@@ -48,7 +48,7 @@ server {
    ssl_certificate_key /etc/nginx/XX.key;
 
    location / {
-      proxy_pass  http://wsbakend.com:1080;
+      proxy_pass  http://wsbackend.com:1080;
       proxy_http_version 1.1;
       proxy_set_header Upgrade $http_upgrade;
       proxy_set_header Connection "upgrade";
@@ -64,32 +64,30 @@ server {
 
 ***
 
+## Balanceo de carga (failover) + SSL offloading (`wss://` to `ws://`).
 
-## Load balancing (failover) + SSL offloading (`wss://` to `ws://`).
+Como en el ejemplo anterior pero con balanceo de carga (round-robin) y cuatro nodos de backend.
 
-Like the previous example but with load balancing (round-robin) with 4 backend-nodes.
+* domainssl.com (Servidor web HTTPS con enlaces wss).
+* Upstream backendlb (Balanceador de carga con 4 websocketd-endpoints HTTP): wsbackend.com, wsbackend2.com, wsbackend3.com, wsbackend4.com.
 
-* domainssl.com (HTTPS webserver with wss links).
-* LB (backendlb) (HTTP Bakend with websocketd-endpoint): wsbakend.com, wsbakend2.com, wsbakend3.com, wsbakend4.com.
-
-**WSS link in https://domainssl.com page**. (/usr/share/nginx/html/)
+**Enlace WSS en https://domainssl.com**. (/usr/share/nginx/html/)
 
 ```
 var ws = new WebSocket('wss://domainssl.com:444/XX.sh');
 ```
 
-**websocket-endpoints commands in wsbakend.com, wsbakend2.com**
+**Comando de los Websocket-endpoints de wsbackend.com, wsbackend2.com**
 ```
 websocketd --port=1080 XX.sh
 ```
 
-**websocket-endpoints commands in wsbakend3.com, wsbakend4.com.**
+**Comando de los Websocket-endpoints de wsbackend3.com, wsbackend4.com.**
 ```
 websocketd --port=4445 XX.sh
 ```
 
-
-**Nginx Configuration in domainssl.com**.
+**Nginx configuración en domainssl.com**.
 
 ```
 html { 
@@ -97,10 +95,10 @@ html {
 ### Lod balaning with 4 Nodes.
 
    upstream backendlb {
-      server wsbakend.com:1080;
-      server wsbakend2.com:1080;
-      server wsbakend3.com:4445;
-      server wsbakend4.com:4445;
+      server wsbackend.com:1080;
+      server wsbackend2.com:1080;
+      server wsbackend3.com:4445;
+      server wsbackend4.com:4445;
     }
 
 
@@ -120,7 +118,7 @@ server {
    }
 }
 
-### Load balancing (WSS > WS) (4 bakend-nodes).
+### Balanceo de carga (de WSS:// a WS://) (4 nodos de backend).
 
 server {
 
@@ -147,40 +145,36 @@ server {
 }
 ```
 
-**Nginx Load-balancing methods**: [[http://nginx.org/en/docs/http/load_balancing.html#nginx_load_balancing_methods]]
-* round-robin — requests to the application servers are distributed in a round-robin fashion.
-* least-connected — next request is assigned to the server with the least number of active connections.
-* ip-hash — a hash-function is used to determine what server should be selected for the next request (based on the client’s IP address).
+**Métodos de balanceo de carga de Nginx**: [[http://nginx.org/en/docs/http/load_balancing.html]]
+* round-robin — batido de carga aleatorio.
+* least-connected — Batido de carga en base al número de conexiones de cada nodo.
+* ip-hash — batido de carga basado en la dirección IP del cliente.
 
 
 ***
 
-## Sharing the same port with other services (Nginx + Websocketd).
+## Compartir el mismo puerto entre múltiples endpoints (Nginx + Websocketd HTTP / HTTPS).
 
-**HTML Page** (/usr/share/nginx/html/).
+* domainssl.com (Servidor HTTPS con enlaces wss).
+* domainssl.com/socket1 (HTTP Backend con websocketd-endpoint en localhost:4445).
+* domainssl.com/socket2 (HTTPS Backend con websocketd-endpoint externo (Internet / LAN) usando el puerto 3335).
 
-* domainssl.com (HTTPS webserver with wss links).
-* domainssl.com/socket1 (HTTP Bakend with websocketd-endpoint in localhost with port 4445).
-* domainssl.com/socket2 (HTTP Bakend with websocketd-endpoint in internet / LAN with port 3335).
-
-
-**WSS link in https://domainssl.com page**. (/usr/share/nginx/html/)
+**Enlaces WSS en https://domainssl.com page**. (/usr/share/nginx/html/)
 ```
-var ws = new WebSocket('wss://domainssl.com/bakend.sh');
+var ws = new WebSocket('wss://domainssl.com/XX.sh');
 ```
 
-**websocket-endpoints command in localhost.**
+**Comando del Websocket-endpoint para localhost.**
 ```
 websocketd --port=4445 XX.sh
 ```
 
-**websocket-endpoints command in domain.com.**
+**Comando del Websocket-endpoint de domain.com. (HTTPS)**
 ```
-websocketd --port=3335 XX.sh
+websocketd  --ssl --sslcert=FILE --sslkey=FILE --port=3335 XX.sh
 ```
 
-
-**Nginx Configuration in domainssl.com**.
+**Configuración Nginx en domainssl.com**.
 
 ```
 ### HTML Files
@@ -212,10 +206,12 @@ server {
    }
 
    location /socket2 {
-      proxy_pass http://domain.com:3335;
+      proxy_pass https://domain.com:3335;
       proxy_http_version 1.1;
       proxy_set_header Upgrade $http_upgrade;
       proxy_set_header Connection "Upgrade";
+
+      # ssl_verify_client on;
 
       # Timeout configuration.
       # proxy_redirect off;
@@ -229,35 +225,35 @@ server {
 
 ***
 
-## Sharing the same host with other services (Nginx + Multiple Websocketd).
+## Compartir el mismo host con otros servicios (Nginx + Multiples Websocket-endpoints).
 
-A host can have multiple ips. The websocket service with the option `--address` enables us to share the same port between different endpoints on the same host.
+Un servidor puede tener múltiples IPs. Websocket puede usarse con la opción `--address` para facilitar el uso de un mismo puerto sobre diferentes endpoints dentro del mismo servidor.
 
 ```
 domainssl.com have 10.0.0.30 and 10.0.0.31
 ```
 
-* domainssl.com (HTTPS webserver with wss links) .
-* domainssl.com localhost (HTTP Bakend with websocketd-endpoint in localhost with port 4445).
-* domainssl.com 10.0.0.30 (HTTP Bakend with websocketd-endpoint in 10.0.0.30 with port 4445).
-* domainssl.com 10.0.0.31 (HTTP Bakend with websocketd-endpoint in 10.0.0.31 with port 4445).
+* domainssl.com (HTTPS webserver con enlaces wss) .
+* domainssl.com localhost (HTTP Backend con websocketd-endpoint en localhost:4445).
+* domainssl.com 10.0.0.30 (HTTP Backend con websocketd-endpoint en 10.0.0.30:4445).
+* domainssl.com 10.0.0.31 (HTTP Backend con websocketd-endpoint en 10.0.0.31:4445).
 
 
-**WSS link in https://domainssl.com page** (/usr/share/nginx/html/).
+**Enlaces WSS en https://domainssl.com** (/usr/share/nginx/html/).
 ```
-var ws = new WebSocket('wss://domainssl.com/socket1/bakend.sh');
-var ws = new WebSocket('wss://domainssl.com/socket2/bakend.sh');
-var ws = new WebSocket('wss://domainssl.com/socket3/bakend.sh');
+var ws = new WebSocket('wss://domainssl.com/socket1/XX.sh');
+var ws = new WebSocket('wss://domainssl.com/socket2/XX.sh');
+var ws = new WebSocket('wss://domainssl.com/socket3/XX.sh');
 ```
 
-**websocket-endpoints commands in domainssl.com** 
+**Comandos para los diferentes Websocket-endpoints de domainssl.com**. 
 ```
 websocketd --address=localhost --port 445 xx.sh
 websocketd --address=10.0.0.30 --port 445 xx.sh
 websocketd --address=10.0.0.31 --port 445 xx.sh
 ```
 
-**Nginx Configuration in domainssl.com**.
+**Configuración Nginx en domainssl.com**.
 
 ```
 ### HTML Files
