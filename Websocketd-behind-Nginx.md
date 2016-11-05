@@ -229,7 +229,7 @@ server {
 
 ***
 
-## Sharing the same host with other services (Nginx + Multiple Websocketd).
+## Sharing the same host with other services (Nginx + Multiple Websocketd endpoints).
 
 A host can have multiple ips. The websocket service with the option `--address` enables us to share the same port between different endpoints on the same host.
 
