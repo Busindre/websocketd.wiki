@@ -164,7 +164,7 @@ server {
 
 **WSS link in https://domainssl.com page**. (/usr/share/nginx/html/)
 ```
-var ws = new WebSocket('wss://domainssl.com/backend.sh');
+var ws = new WebSocket('wss://domainssl.com/XX.sh');
 ```
 
 **Websocket-endpoints command in localhost.**
@@ -244,9 +244,9 @@ domainssl.com have 10.0.0.30 and 10.0.0.31
 
 **WSS link in https://domainssl.com page** (/usr/share/nginx/html/).
 ```
-var ws = new WebSocket('wss://domainssl.com/socket1/backend.sh');
-var ws = new WebSocket('wss://domainssl.com/socket2/backend.sh');
-var ws = new WebSocket('wss://domainssl.com/socket3/backend.sh');
+var ws = new WebSocket('wss://domainssl.com/socket1/XX.sh');
+var ws = new WebSocket('wss://domainssl.com/socket2/XX.sh');
+var ws = new WebSocket('wss://domainssl.com/socket3/XX.sh');
 ```
 
 **Websocket-endpoints commands in domainssl.com** 
