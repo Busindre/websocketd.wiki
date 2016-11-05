@@ -1,4 +1,8 @@
-# SSL offloading (`wss://` to `ws://`)
+# How to run websocketd behind a Nginx: SSL offloading / Load balancing + fail over / Reverse proxy
+
+Nginx allows use websocketsd to share the same port and host between different services or endpoints, failover, loadbalancing and SSL offloading. The Examples show basic Nginx configurations according to the different environments, logically they can be combined together to adapt the settings to your needs.
+
+## SSL offloading (`wss://` to `ws://`)
 
 When NGINX is used as a proxy, it can offload the SSL decryption processing from backend servers.
 
@@ -61,7 +65,7 @@ server {
 ***
 
 
-# Load balancing (failover) + SSL offloading (`wss://` to `ws://`).
+## Load balancing (failover) + SSL offloading (`wss://` to `ws://`).
 
 Like the previous example but load balancing with 4 backend-nodes.
 
@@ -142,11 +146,9 @@ server {
 
 }
 ```
-
-
 ***
 
-# Sharing the same port with other services (Nginx + Websocketd).
+## Sharing the same port with other services (Nginx + Websocketd).
 
 **HTML Page** (/usr/share/nginx/html/).
 
@@ -220,7 +222,7 @@ server {
 
 ***
 
-# Sharing the same host with other services (Nginx + Multiple Websocketd).
+## Sharing the same host with other services (Nginx + Multiple Websocketd).
 
 A host can have multiple ips. The websocket service with the option `--address` enables us to share the same port between different endpoints on the same host.
 
@@ -247,7 +249,6 @@ websocketd --address=localhost --port 445 xx.sh
 websocketd --address=10.0.0.30 --port 445 xx.sh
 websocketd --address=10.0.0.31 --port 445 xx.sh
 ```
-
 
 **Nginx Configuration in domainssl.com**.
 
