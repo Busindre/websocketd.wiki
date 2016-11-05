@@ -5,15 +5,17 @@ When NGINX is used as a proxy, it can offload the SSL decryption processing from
 * domainssl.com (HTTPS webserver with wss links).
 * wsbakend.com (HTTP Bakend with websocketd-endpoint).
 
-HTML Page (/usr/share/nginx/html/).
-
-wss link in https://domainssl.com page.
+**WSS link in https://domainssl.com page**.  (/usr/share/nginx/html/).
 ```
 var ws = new WebSocket('wss://domainssl.com:444/XX.sh');
-
 ```
 
-Nginx Configuration.
+**websocket-endpoint in wsbakend.com**
+```
+websocketd --port=1080 XX.sh
+```
+
+**Nginx Configuration in domainssl.com**.
 ```
 ### HTML Files
 
@@ -56,6 +58,8 @@ server {
 }
 ```
 
+***
+
 
 # Load balancing (failover) + SSL offloading (`wss://` to `ws://`).
 
@@ -64,12 +68,24 @@ Like the previous example but load balancing with 4 backend-nodes.
 * domainssl.com (HTTPS webserver with wss links).
 * LB (backendlb) (HTTP Bakend with websocketd-endpoint): wsbakend.com, wsbakend2.com, wsbakend3.com, wsbakend4.com.
 
-HTML Page (/usr/share/nginx/html/).
+**WSS link in https://domainssl.com page**. (/usr/share/nginx/html/)
 
 ```
 var ws = new WebSocket('wss://domainssl.com:444/XX.sh');
 ```
-Nginx Configuration.
+
+**websocket-endpoints commands in wsbakend.com, wsbakend2.com**
+```
+websocketd --port=1080 XX.sh
+```
+
+**websocket-endpoints commands in wsbakend3.com, wsbakend4.com.**
+```
+websocketd --port=4445 XX.sh
+```
+
+
+**Nginx Configuration in domainssl.com**.
 
 ```
 html { 
@@ -80,7 +96,7 @@ html {
       server wsbakend.com:1080;
       server wsbakend2.com:1080;
       server wsbakend3.com:4445;
-      server wsbakend4.com:5445;
+      server wsbakend4.com:4445;
     }
 
 
@@ -127,24 +143,35 @@ server {
 }
 ```
 
+
 ***
 
-# Sharing the same host / port with other services (Nginx + Websocketd).
+# Sharing the same port with other services (Nginx + Websocketd).
 
-HTML Page (/usr/share/nginx/html/).
+**HTML Page** (/usr/share/nginx/html/).
 
 * domainssl.com (HTTPS webserver with wss links).
 * domainssl.com/socket1 (HTTP Bakend with websocketd-endpoint in localhost with port 4445).
 * domainssl.com/socket2 (HTTP Bakend with websocketd-endpoint in internet / LAN with port 3335).
 
 
-wss link in https://domainssl.com page.
+**WSS link in https://domainssl.com page**. (/usr/share/nginx/html/)
 ```
 var ws = new WebSocket('wss://domainssl.com/bakend.sh');
-
 ```
 
-Nginx Configuration.
+**websocket-endpoints command in localhost.**
+```
+websocketd --port=4445 XX.sh
+```
+
+**websocket-endpoints command in domain.com.**
+```
+websocketd --port=3335 XX.sh
+```
+
+
+**Nginx Configuration in domainssl.com**.
 
 ```
 ### HTML Files
@@ -157,19 +184,126 @@ server {
    ssl_certificate /etc/nginx/XX.cer;
    ssl_certificate_key /etc/nginx/XX.key;
 
-location /socket1 {
-    proxy_pass http://localhost:4445;
-    proxy_http_version 1.1;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection "Upgrade";
-}
+   location / {
+      root /usr/share/nginx/html/;
+      allow all;
+   }
 
-location /socket2 {
-    proxy_pass http://domain.com:3335;
-    proxy_http_version 1.1;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection "Upgrade";
-}
+   location /socket1 {
+      proxy_pass http://localhost:4445;
+      proxy_http_version 1.1;
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection "Upgrade";
 
+      # Timeout configuration.
+      # proxy_redirect off;
+      # proxy_connect_timeout       300;
+      # proxy_send_timeout          300;
+      # proxy_read_timeout          300;  
+   }
+
+   location /socket2 {
+      proxy_pass http://domain.com:3335;
+      proxy_http_version 1.1;
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection "Upgrade";
+
+      # Timeout configuration.
+      # proxy_redirect off;
+      # proxy_connect_timeout       300;
+      # proxy_send_timeout          300;
+      # proxy_read_timeout          300;  
+   }
+
+}
+```
+
+***
+
+# Sharing the same host with other services (Nginx + Multiple Websocketd).
+
+A host can have multiple ips. The websocket service with the option `--address` enables us to share the same port between different endpoints on the same host.
+
+```
+domainssl.com have 10.0.0.30 and 10.0.0.31
+```
+
+* domainssl.com (HTTPS webserver with wss links) .
+* domainssl.com localhost (HTTP Bakend with websocketd-endpoint in localhost with port 4445).
+* domainssl.com 10.0.0.30 (HTTP Bakend with websocketd-endpoint in 10.0.0.30 with port 4445).
+* domainssl.com 10.0.0.31 (HTTP Bakend with websocketd-endpoint in 10.0.0.31 with port 4445).
+
+
+**WSS link in https://domainssl.com page** (/usr/share/nginx/html/).
+```
+var ws = new WebSocket('wss://domainssl.com/socket1/bakend.sh');
+var ws = new WebSocket('wss://domainssl.com/socket2/bakend.sh');
+var ws = new WebSocket('wss://domainssl.com/socket3/bakend.sh');
+```
+
+**websocket-endpoints commands in domainssl.com** 
+```
+websocketd --address=localhost --port 445 xx.sh
+websocketd --address=10.0.0.30 --port 445 xx.sh
+websocketd --address=10.0.0.31 --port 445 xx.sh
+```
+
+
+**Nginx Configuration in domainssl.com**.
+
+```
+### HTML Files
+
+server { 
+
+   listen 443 ssl;
+   server_name domainssl.com;
+
+   ssl_certificate /etc/nginx/XX.cer;
+   ssl_certificate_key /etc/nginx/XX.key;
+
+   location / {
+      root /usr/share/nginx/html/;
+      allow all;
+   }
+
+   location /socket1 {
+      proxy_pass http://localhost:4445;
+      proxy_http_version 1.1;
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection "Upgrade";
+
+      # Timeout configuration.
+      # proxy_redirect off;
+      # proxy_connect_timeout       300;
+      # proxy_send_timeout          300;
+      # proxy_read_timeout          300;  
+   }
+
+   location /socket2 {
+      proxy_pass http://10.0.0.30:4455;
+      proxy_http_version 1.1;
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection "Upgrade";
+
+      # Timeout configuration.
+      # proxy_redirect off;
+      # proxy_connect_timeout       300;
+      # proxy_send_timeout          300;
+      # proxy_read_timeout          300;  
+   }
+
+   location /socket3 {
+      proxy_pass http://10.0.0.33:4445;
+      proxy_http_version 1.1;
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection "Upgrade";
+
+      # Timeout configuration.
+      # proxy_redirect off;
+      # proxy_connect_timeout       300;
+      # proxy_send_timeout          300;
+      # proxy_read_timeout          300;  
+   }
 }
 ```
