@@ -20,6 +20,9 @@
 * [[Working on the code]]
 * [[Embedding in Go apps]]
 
+**Websocketd behind a frontend**
+* [[Websocketd behind Nginx]]
+
 ***
 Spanish Websocket Wiki
 
