@@ -47,7 +47,7 @@ server {
 }
 ```
 
-# Load balancing (failover) + SSL offloading (`ws://` to `wss://`).
+# Load balancing (failover) + SSL offloading (`wss://` to `ws://`).
 
 Like the previous example but load balancing with 4 backend-nodes.
 
