@@ -230,7 +230,7 @@ server {
 Un servidor puede tener múltiples IPs. Websocket puede usarse con la opción `--address` para facilitar el uso de un mismo puerto sobre diferentes endpoints dentro del mismo servidor.
 
 ```
-domainssl.com have 10.0.0.30 and 10.0.0.31
+domainssl.com tiene las IPs 10.0.0.30 y 10.0.0.31 configuradas.
 ```
 
 * domainssl.com (HTTPS webserver con enlaces wss) .
