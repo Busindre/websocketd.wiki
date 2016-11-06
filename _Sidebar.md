@@ -20,7 +20,7 @@
 * [[Working on the code]]
 * [[Embedding in Go apps]]
 
-**Websocketd behind a frontend**
+**Websocketd frontend**
 * [[Websocketd behind Nginx]]
 
 ***
